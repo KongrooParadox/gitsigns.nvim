@@ -424,7 +424,9 @@ function M.cygpath(path, mode)
     has_cygpath = is_win and vim.fn.executable('cygpath') == 1
   end
 
-  if not has_cygpath or uv.fs_stat(path) then
+  -- skip fs_stat.
+  -- For comparison, normalization *required* even if path is accessible.
+  if not has_cygpath then
     return path
   end
 
